@@ -1,21 +1,30 @@
 version: 2
 updates:
-  - package-ecosystem: "npm"
-    directory: "/"
+  - package-ecosystem: 'npm'
+    directory: '/'
     schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "09:00"
-    ignore:
-      # Ignore package-lock.json updates by ignoring all npm lockfile updates
-      - dependency-name: "*"
-        dependency-type: "all"
-        update-types: ["version-update:lockfile-only"]
+      interval: 'weekly'
+      day: 'monday'
+      time: '09:00'
+    # Always bump the version range in package.json, never open
+    # lockfile-only PRs for updates that already satisfy the current range
+    versioning-strategy: increase
     open-pull-requests-limit: 10
-    reviewers:
-      - "Eomm"
     assignees:
-      - "Eomm"
+      - 'Eomm'
     commit-message:
-      prefix: "deps"
-      include: "scope"
+      prefix: 'deps'
+      include: 'scope'
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+      time: '09:00'
+    open-pull-requests-limit: 10
+    assignees:
+      - 'Eomm'
+    commit-message:
+      prefix: 'ci'
+      include: 'scope'
