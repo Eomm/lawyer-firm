@@ -9,6 +9,10 @@ updates:
     # Always bump the version range in package.json, never open
     # lockfile-only PRs for updates that already satisfy the current range
     versioning-strategy: increase
+    # Major upgrades are handled manually
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
     open-pull-requests-limit: 10
     assignees:
       - 'Eomm'
