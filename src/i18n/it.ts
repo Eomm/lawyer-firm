@@ -303,19 +303,38 @@ d'ufficio e nell'Elenco degli avvocati abilitati al patrocinio a spese dello Sta
     description: 'Mettiti in contatto con il nostro team legale per consulenza e rappresentanza professionale.',
     info: {
       channelsTitle: 'Chiamaci o scrivici',
-      subtitle: 'Se ci scrivi',
-      description:
-        'Per fornirti la migliore assistenza possibile fin dal primo appuntamento, includi nel tuo messaggio le seguenti informazioni:',
-      instructions: [
-        'Nome e cognome', //
-        'Numero di telefono',
-        'Breve descrizione di cosa è accaduto',
-      ],
-      notes: 'Verrai ricontattato al più presto dal nostro team.',
       submitWA: 'Scrivici in chat',
       detailsTitle: 'Informazioni di contatto',
       officesTitle: 'Sedi e orari',
     },
+  },
+
+  // What happens after the first contact (home and contact page)
+  nextSteps: {
+    title: 'Cosa succede dopo il primo contatto',
+    steps: [
+      {
+        title: 'Ci racconti in breve',
+        description: 'Chiama, scrivi su WhatsApp o via email. Se scrivi, bastano poche righe con:',
+        checklist: [
+          'nome e cognome',
+          'un numero di telefono',
+          'cosa è successo ed eventuali scadenze, come una data indicata in un atto che hai ricevuto',
+        ],
+      },
+      {
+        title: 'Fissiamo un incontro',
+        description:
+          'Ti ricontattiamo per concordare un appuntamento nella sede di Cesena o in quella di Forlì. Per le emergenze siamo disponibili anche nel fine settimana.',
+      },
+      {
+        title: 'Valutiamo insieme il tuo caso',
+        description:
+          'Durante il colloquio esaminiamo gli atti, ti spieghiamo con chiarezza le strade possibili e ti diamo un preventivo.',
+      },
+    ],
+    privacyNotice:
+      'Per tutelare la tua riservatezza, non inviare documenti o atti via WhatsApp o email: portali con te al primo incontro.',
   },
 
   // Where We Are

@@ -4,6 +4,7 @@ import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import ContactBand from '@/components/ContactBand.astro';
 import Icon from '@/components/Icon.astro';
+import NextSteps from '@/components/NextSteps.astro';
 import { Image } from 'astro:assets';
 import { getTranslations, type Language } from '@/i18n';
 import { telHref } from '@/lib/contact';
@@ -150,6 +151,9 @@ const strengths = [t.home.about.experience, t.home.about.personalized, t.home.ab
         </ul>
       </div>
     </section>
+
+    <!-- What happens after the first contact -->
+    <NextSteps lang={lang} variant="section" />
 
     <ContactBand lang={lang} title={t.home.cta.title} description={t.home.cta.description} />
   </main>

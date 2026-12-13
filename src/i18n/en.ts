@@ -266,15 +266,37 @@ export const en = {
     description: 'Get in touch with our legal team for professional advice and representation.',
     info: {
       channelsTitle: 'Call or write to us',
-      subtitle: 'If you write to us',
-      description:
-        'To provide you with the best possible assistance from the first appointment, include the following information in your message:',
-      instructions: ['Full name', 'Phone number', 'Brief description of what happened'],
-      notes: 'You will be contacted as soon as possible by our team. Note that our team will speak Italian.',
       submitWA: 'Contact via WhatsApp',
       detailsTitle: 'Contact information',
       officesTitle: 'Offices and hours',
     },
+  },
+
+  // What happens after the first contact (home and contact page)
+  nextSteps: {
+    title: 'What happens after you contact us',
+    steps: [
+      {
+        title: 'Tell us briefly',
+        description: 'Call us, or send a WhatsApp message or an email. If you write, a few lines are enough:',
+        checklist: [
+          'your full name',
+          'a phone number',
+          'what happened and any deadlines, such as a date on a document you have received',
+        ],
+      },
+      {
+        title: 'We arrange a meeting',
+        description:
+          'We get back to you to book an appointment at our Cesena or Forlì office. For emergencies we are also available at weekends. Please note that our team speaks Italian.',
+      },
+      {
+        title: 'We assess your case together',
+        description: 'At the meeting we review the documents, explain your options clearly and give you a quote.',
+      },
+    ],
+    privacyNotice:
+      'To protect your confidentiality, please do not send documents via WhatsApp or email: bring them with you to the first meeting.',
   },
 
   // Where We Are
