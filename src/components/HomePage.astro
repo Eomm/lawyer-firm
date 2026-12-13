@@ -116,24 +116,33 @@ const strengths = [t.home.about.experience, t.home.about.personalized, t.home.ab
           </a>
         </div>
 
-        <ul class="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-8" role="list">
+        <ul
+          class="mt-10 divide-y divide-line border-y border-line sm:mt-12 sm:grid sm:grid-cols-3 sm:gap-8 sm:divide-y-0 sm:border-0"
+          role="list"
+        >
           {
             team.map(member => (
               <li>
-                <a href={`${baseUrl}${lang}/team/${member.id}`} class="group block">
-                  <div class="overflow-hidden rounded-lg bg-line">
+                <a
+                  href={`${baseUrl}${lang}/team/${member.id}`}
+                  class="group flex items-center gap-5 py-5 sm:block sm:py-0"
+                >
+                  <div class="w-20 shrink-0 overflow-hidden rounded-lg bg-line sm:w-auto">
                     <Image
                       src={member.portrait}
                       alt=""
-                      widths={[360, 540, 720]}
-                      sizes="(min-width: 40rem) 33vw, 100vw"
-                      class="aspect-square w-full object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.03] sm:aspect-[4/5]"
+                      widths={[160, 360, 540, 720]}
+                      sizes="(min-width: 40rem) 33vw, 5rem"
+                      class="aspect-[4/5] w-full object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
                     />
                   </div>
-                  <h3 class="mt-5 text-2xl text-navy group-hover:underline group-hover:decoration-gold group-hover:decoration-1 group-hover:underline-offset-4">
-                    {member.name}
-                  </h3>
-                  <p class="mt-1 text-sm font-semibold text-gold-deep">{member.title}</p>
+                  <div class="min-w-0 flex-1 sm:mt-5">
+                    <h3 class="text-xl text-navy group-hover:underline group-hover:decoration-gold group-hover:decoration-1 group-hover:underline-offset-4 sm:text-2xl">
+                      {member.name}
+                    </h3>
+                    <p class="mt-1 text-sm font-semibold text-gold-deep">{member.title}</p>
+                  </div>
+                  <Icon name="ArrowRight" size={18} class="shrink-0 text-muted sm:hidden" />
                 </a>
               </li>
             ))
