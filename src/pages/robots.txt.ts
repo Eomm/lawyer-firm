@@ -13,7 +13,6 @@ export function GET({ site, url }: { site?: URL; url: URL }) {
   const body = [
     'User-agent: *', //
     'Allow: /',
-    'Allow: /images/',
     `Sitemap: ${sitemapIndex}`,
     `Sitemap: ${sitemapSingle}`,
     `Host: ${root}`,
