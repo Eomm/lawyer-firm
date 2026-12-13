@@ -5,17 +5,17 @@ export const en = {
     team: 'Team',
     faq: 'FAQ',
     contact: 'Contact',
-    whereWeAre: 'Where We Are',
+    whereWeAre: 'Where we are',
   },
 
   // Common
   common: {
-    readMore: 'Read More',
-    bookConsultation: 'Book a Consultation',
+    readMore: 'Read more',
+    bookConsultation: 'Book a consultation',
     phone: 'Phone',
     chat: 'Chat',
     email: 'Email',
-    officeHours: 'Office Hours',
+    officeHours: 'Office hours',
     emailSubject: 'Consultation request',
     or: 'or',
     skipToContent: 'Skip to content',
@@ -27,64 +27,64 @@ export const en = {
 
   // Homepage
   home: {
-    title: 'Ferrini Law Firm - Professional Legal Services',
+    title: 'Ferrini Law Firm - Professional legal services',
     seo: 'Expert criminal lawyers in Cesena and Forlì. Law firm specialized in criminal law, traffic offenses and corporate criminal law with over 25 years of experience.',
     description: 'Expert legal representation in Cesena and Rimini. Specialized in criminal law for over 25 years.',
     hero: {
       title: 'Criminal law, our work for 25 years',
       subtitle:
         'We offer tailored legal assistance in every field of criminal law, both as defense for suspects/defendants and as representation for victims/civil parties',
-      cta: 'Book a Consultation Now',
+      cta: 'Book a consultation now',
       callPrefix: 'or call',
     },
     services: {
-      title: 'Areas of Practice',
+      title: 'Areas of practice',
       items: [
         {
-          title: 'Family Criminal Law',
+          title: 'Family criminal law',
           description:
             'Careful protection in disputes involving sensitive family dynamics (stalking, abuse, etc.), ensuring legal support with sensitivity and legal rigor.',
         },
         {
-          title: 'Traffic Offenses',
+          title: 'Traffic offenses',
           description: `Qualified assistance for defense in proceedings related to traffic code violations (drunk driving or driving under the influence of drugs, traffic injuries or homicides, etc.), with particular attention to protecting personal rights.`,
         },
         {
-          title: 'Criminal Law',
+          title: 'Criminal law',
           description:
             'Solid and strategic defense in proceedings for crimes against persons and property, always oriented to ensure due process.',
         },
         {
-          title: 'Tax Criminal Law',
+          title: 'Tax criminal law',
           description: 'We offer precise advice to handle complex tax matters with transparency and competence.',
         },
         {
-          title: 'Bankruptcy Criminal Law',
+          title: 'Bankruptcy criminal law',
           description:
             'Advice and defense in cases of crimes related to insolvency procedures, safeguarding the interests of entrepreneurs and professionals involved.',
         },
         {
-          title: 'Corporate Criminal Law',
+          title: 'Corporate criminal law',
           description: `Targeted support for companies and managers in the prevention and management of corporate crimes, with particular attention to the administrative liability of entities pursuant to Legislative Decree 231/2001.`,
         },
         {
-          title: 'Criminal Execution and Prison Law',
+          title: 'Criminal execution and prison law',
           description: `Assistance in penalty execution proceedings and alternative measures, with the goal of ensuring respect for the dignity and rights of the detained person.`,
         },
         {
-          title: 'Labor Criminal Law',
+          title: 'Labor criminal law',
           description:
             'Specialized advice on crimes related to workplace safety and protection of employment relationships, defending both workers and employers.',
         },
         {
-          title: 'Crimes Against Public Administration',
+          title: 'Crimes against public administration',
           description:
             'Qualified defense in proceedings for crimes against public administration (corruption, bribery, etc.), respecting defense guarantees and the complexity of sector regulations.',
         },
       ],
     },
     about: {
-      title: 'Why Choose Ferrini Law Firm',
+      title: 'Why choose Ferrini Law Firm',
       experience: 'Over 25 years of legal experience',
       personalized: 'Personalized approach for every case',
       results: 'Consolidated reputation thanks to concrete results',
@@ -108,14 +108,14 @@ export const en = {
     description:
       'Our firm is founded on competence, integrity and dedication, values that guide our every action to ensure excellent results and personalized protection for our clients.',
     memberDetail: {
-      contactInformation: 'Contact Information',
-      publications: 'Main Publications',
-      reports: 'Main Interventions and Reports',
+      contactInformation: 'Contact information',
+      publications: 'Main publications',
+      reports: 'Main talks and reports',
       specializations: 'Specializations',
       getInTouch: 'Contact',
       scheduleConsultation: 'Schedule a consultation with {name} to discuss your legal needs.',
-      backToTeam: 'Back to Team',
-      needLegalAssistance: 'Need Legal Assistance?',
+      backToTeam: 'Back to the team',
+      needLegalAssistance: 'Need legal assistance?',
       teamReadyToHelp: 'Our expert team is ready to help you with your legal needs.',
     },
     members: {
@@ -211,7 +211,7 @@ export const en = {
 
   // FAQ
   faq: {
-    title: 'Frequently Asked Questions',
+    title: 'Frequently asked questions',
     seo: 'Frequently asked questions about legal services and criminal law. Criminal lawyer consultation in Cesena and Forlì - Ferrini Law Firm.',
     description: 'Find answers to common legal questions and learn more about our services.',
     items: [
@@ -255,28 +255,28 @@ export const en = {
 
   // Contact
   contact: {
-    title: 'Contact Us',
+    title: 'Contact us',
     seo: 'Contact Ferrini Law Firm for legal consultation. Criminal lawyers in Cesena and Forlì specialized in criminal law and legal assistance.',
     description: 'Get in touch with our legal team for professional advice and representation.',
     info: {
-      title: 'Contact Us',
+      title: 'Contact us',
       subtitle: 'Send us an email to receive help',
       description:
         'To provide you with the best possible assistance from the first appointment, include the following information in your email:',
-      instructions: ['Full Name', 'Phone Number', 'Brief description of what happened'],
+      instructions: ['Full name', 'Phone number', 'Brief description of what happened'],
       notes: 'You will be contacted as soon as possible by our team. Note that our team will speak Italian.',
-      submit: 'Send Message',
+      submit: 'Send an email',
       submitWA: 'Contact via WhatsApp',
-      detailsTitle: 'Contact Information',
+      detailsTitle: 'Contact information',
     },
   },
 
   // Where We Are
   whereWeAre: {
-    title: 'Where We Are',
+    title: 'Where we are',
     seo: 'Ferrini Law Firm - Offices in Cesena and Forlì. Expert criminal lawyers, legal consultations in criminal law and professional assistance.',
     description: 'Visit our office for professional legal consultation.',
-    locationsTitle: 'Our Offices',
+    locationsTitle: 'Our offices',
     locations: [
       {
         subtitle: 'Cesena Office',
@@ -289,13 +289,13 @@ export const en = {
         subtitle: 'Forlì Office',
         address: 'Corso Giuseppe Garibaldi 29, 47121 Forlì FC',
         googleMapsUrl: 'https://maps.app.goo.gl/Ab9Z57XzvsPAoLK59',
-        description: 'The office is located in the heart of the city, just steps from the Courthouse.',
+        description: 'The office is located in the heart of the city, just steps from the courthouse.',
       },
     ],
     contact: {
       title: 'Need directions?',
       description: 'Call us for detailed directions or to schedule an appointment.',
-      callNow: 'Call Now',
+      callNow: 'Call now',
     },
   },
 
@@ -305,9 +305,9 @@ export const en = {
     quickLinks: 'Links',
     email: 'info@studiolegaleferrini.com',
     copyright: 'All rights reserved.',
-    privacyPolicy: 'Privacy Policy',
-    termsOfService: 'Terms of Service',
-    officeHours: 'Office Hours',
+    privacyPolicy: 'Privacy policy',
+    termsOfService: 'Terms of service',
+    officeHours: 'Office hours',
     officeHoursDescription: 'We receive from Monday to Friday by appointment only.',
     vatLabel: 'VAT',
   },

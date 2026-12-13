@@ -257,7 +257,7 @@ d'ufficio e nell'Elenco degli avvocati abilitati al patrocinio a spese dello Sta
         answer: "Sì, assistiamo i nostri clienti in tutti i tribunali d'Italia.",
       },
       {
-        question: 'Di quali aree del diritto vi occupate prevalente?',
+        question: 'Di quali aree del diritto vi occupate prevalentemente?',
         answer: 'Siamo specializzati in diritto penale, in tutte le sue articolazioni.',
       },
       {

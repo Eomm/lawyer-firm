@@ -3,6 +3,9 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import { getTranslations, type Language } from '@/i18n';
 import justiceImage from '@/assets/images/gustice.avif';
+// Same files referenced by the Fontsource CSS: Vite emits them once, so the preload hits the cache
+import serifLatin from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url';
+import sansLatin from '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2?url';
 
 export interface Props {
   title: string;
@@ -70,6 +73,8 @@ const structuredData = {
     <meta name="theme-color" content="#001f3f" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansLatin} as="font" type="font/woff2" crossorigin />
     <meta name="generator" content={Astro.generator} />
 
     <link rel="canonical" href={fullUrl} />

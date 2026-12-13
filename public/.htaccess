@@ -26,6 +26,15 @@ RewriteRule . /404.html [L]
 
 # END Webhosting WordPress
 
+# MIME types for modern formats (older Apache configs may not know them)
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType text/plain .txt
+  AddCharset utf-8 .html .css .js .txt .xml .json
+</IfModule>
+
 # START DEFLATE COMPRESSION
 <IfModule mod_deflate.c>
 AddOutputFilterByType DEFLATE "application/atom+xml" \
@@ -78,6 +87,7 @@ AddOutputFilterByType DEFLATE "application/atom+xml" \
   ExpiresByType image/gif "access plus 1 year"
   ExpiresByType image/png "access plus 1 year"
   ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
   ExpiresByType image/svg+xml "access plus 1 year"
   ExpiresByType image/x-icon "access plus 1 year"
 
@@ -90,8 +100,45 @@ AddOutputFilterByType DEFLATE "application/atom+xml" \
   ExpiresByType text/javascript "access plus 1 month"
   ExpiresByType application/javascript "access plus 1 month"
 
+  # Fonts
+  ExpiresByType font/woff2 "access plus 1 year"
+
+  # HTML, sitemap, llms.txt: always revalidate so content updates show up immediately
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/xml "access plus 1 hour"
+  ExpiresByType text/xml "access plus 1 hour"
+  ExpiresByType text/plain "access plus 1 hour"
+
   # Others
   ExpiresByType application/pdf "access plus 1 month"
   ExpiresByType application/x-shockwave-flash "access plus 1 month"
 </IfModule>
 # END Expire headers
+
+# BEGIN Cache-Control
+<IfModule mod_headers.c>
+  # Files in /_astro/ have a content hash in their name: a new build produces new URLs,
+  # so they can be cached forever without revalidation.
+  <If "%{REQUEST_URI} =~ m#^/_astro/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+# END Cache-Control
+
+# BEGIN Security headers
+<IfModule mod_headers.c>
+  # Force HTTPS on future visits (1 year). Subdomains are left out on purpose: enable
+  # includeSubDomains only once every subdomain is known to serve HTTPS.
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  # Disallow embedding the site in frames on other origins (clickjacking)
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Content-Security-Policy "frame-ancestors 'self'"
+  Header always unset X-Powered-By
+</IfModule>
+# END Security headers

@@ -1,6 +1,29 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/source-serif-4/opsz.css';
+@import '@fontsource-variable/source-serif-4';
 @import '@fontsource-variable/public-sans';
+
+/*
+ * Metric-matched fallbacks: while the web fonts load, local Georgia/Arial are scaled to the same
+ * width and line box, so the swap does not move the layout (no CLS).
+ * Values computed from the font files with @capsizecss/unpack (xWidthAvg, ascent, descent).
+ */
+@font-face {
+  font-family: 'Source Serif 4 Fallback';
+  src: local('Georgia');
+  size-adjust: 107.45%;
+  ascent-override: 96.42%;
+  descent-override: 31.18%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Public Sans Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 102.18%;
+  ascent-override: 92.98%;
+  descent-override: 22.02%;
+  line-gap-override: 0%;
+}
 
 @theme {
   /* Brand */
@@ -19,8 +42,10 @@
   /* Secondary text on navy surfaces (tinted, not gray) */
   --color-mist: #c3cfdd;
 
-  --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Source Serif 4 Variable', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-sans:
+    'Public Sans Variable', 'Public Sans Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-serif: 'Source Serif 4 Variable', 'Source Serif 4 Fallback', Georgia, 'Times New Roman', serif;
 
   --breakpoint-nav: 56rem;
 
@@ -56,10 +81,15 @@
   h2,
   h3 {
     font-family: var(--font-serif);
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.15;
     letter-spacing: -0.015em;
     text-wrap: balance;
+  }
+
+  /* Small headings need a bit more weight to hold up next to body text */
+  h3 {
+    font-weight: 600;
   }
 
   p,
