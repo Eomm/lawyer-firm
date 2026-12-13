@@ -3,9 +3,9 @@ import Layout from '@/layouts/Layout.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import PageHeader from '@/components/PageHeader.astro';
+import ContactChannels from '@/components/ContactChannels.astro';
 import Icon from '@/components/Icon.astro';
 import { getTranslations, getStaticPaths, type Language } from '@/i18n';
-import { formatMobile, mailHref, telHref, whatsappHref } from '@/lib/contact';
 
 export { getStaticPaths };
 
@@ -14,8 +14,6 @@ const t = getTranslations(lang);
 
 const baseUrl = import.meta.env.BASE_URL || '';
 const currentPath = `${baseUrl}${lang}/contact`;
-const emailHref = mailHref(t.footer.email, t.common.emailSubject);
-const chatHref = whatsappHref(t.home.cta.whatsapp);
 ---
 
 <Layout title={t.contact.title} description={t.contact.seo} lang={lang} currentPath={currentPath}>
@@ -24,14 +22,18 @@ const chatHref = whatsappHref(t.home.cta.whatsapp);
   <main id="main" class="flex-1">
     <PageHeader title={t.contact.title} description={t.contact.description} />
 
-    <section class="py-16 lg:py-24">
-      <div class="container-page grid gap-16 lg:grid-cols-12">
-        <!-- How to write to us -->
+    <section class="pt-10 pb-16 lg:pt-16 lg:pb-24">
+      <div class="container-page grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
         <div class="lg:col-span-7">
-          <h2 class="text-3xl text-navy md:text-4xl">{t.contact.info.subtitle}</h2>
-          <p class="mt-5 max-w-[60ch] text-lg text-muted">{t.contact.info.description}</p>
+          <!-- The channels come first: on a phone they are visible without scrolling -->
+          <h2 class="text-2xl text-navy md:text-3xl">{t.contact.info.channelsTitle}</h2>
+          <ContactChannels lang={lang} tone="light" copyEmail class="mt-4" />
 
-          <ol class="mt-8 max-w-lg divide-y divide-line border-y border-line" role="list">
+          <!-- What to write -->
+          <h2 class="mt-14 text-2xl text-navy md:text-3xl">{t.contact.info.subtitle}</h2>
+          <p class="mt-4 max-w-[60ch] text-lg text-muted">{t.contact.info.description}</p>
+
+          <ol class="mt-6 max-w-lg divide-y divide-line border-y border-line" role="list">
             {
               t.contact.info.instructions.map((instruction, index) => (
                 <li class="flex items-baseline gap-4 py-4 text-lg text-ink">
@@ -43,24 +45,12 @@ const chatHref = whatsappHref(t.home.cta.whatsapp);
           </ol>
 
           <p class="mt-6 max-w-[60ch] text-muted">{t.contact.info.notes}</p>
-
-          <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <a href={emailHref} class="btn btn-navy">
-              <Icon name="Mail" size={18} />
-              {t.contact.info.submit}
-            </a>
-            <span class="text-muted sm:px-1">{t.common.or}</span>
-            <a href={chatHref} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-              <Icon name="WhatsApp" size={18} />
-              {t.contact.info.submitWA}
-            </a>
-          </div>
         </div>
 
-        <!-- Contact details -->
-        <aside class="lg:col-span-5" aria-labelledby="details-title">
+        <!-- Offices and hours -->
+        <aside class="lg:col-span-5" aria-labelledby="offices-title">
           <div class="rounded-lg bg-paper p-8 md:p-10">
-            <h2 id="details-title" class="text-2xl text-navy">{t.contact.info.detailsTitle}</h2>
+            <h2 id="offices-title" class="text-2xl text-navy">{t.contact.info.officesTitle}</h2>
             <ul class="mt-8 space-y-7" role="list">
               {
                 t.whereWeAre.locations.map(office => (
@@ -77,35 +67,6 @@ const chatHref = whatsappHref(t.home.cta.whatsapp);
                   </li>
                 ))
               }
-              <li class="flex gap-4">
-                <Icon name="Phone" size={20} class="mt-0.5 shrink-0 text-gold-deep" />
-                <div>
-                  <p class="font-semibold text-navy">{t.common.phone}</p>
-                  <p class="mt-1">
-                    <a href={telHref(t.home.cta.phone)} class="link tabular-nums">{t.home.cta.phone}</a>
-                  </p>
-                </div>
-              </li>
-              <li class="flex gap-4">
-                <Icon name="WhatsApp" size={20} class="mt-0.5 shrink-0 text-gold-deep" />
-                <div>
-                  <p class="font-semibold text-navy">{t.common.chat}</p>
-                  <p class="mt-1">
-                    <a href={chatHref} target="_blank" rel="noopener noreferrer" class="link tabular-nums">
-                      {formatMobile(t.home.cta.whatsapp)}
-                    </a>
-                  </p>
-                </div>
-              </li>
-              <li class="flex gap-4">
-                <Icon name="Mail" size={20} class="mt-0.5 shrink-0 text-gold-deep" />
-                <div>
-                  <p class="font-semibold text-navy">{t.common.email}</p>
-                  <p class="mt-1">
-                    <a href={emailHref} class="link break-all">{t.footer.email}</a>
-                  </p>
-                </div>
-              </li>
               <li class="flex gap-4">
                 <Icon name="Clock" size={20} class="mt-0.5 shrink-0 text-gold-deep" />
                 <div>

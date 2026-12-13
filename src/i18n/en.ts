@@ -13,21 +13,21 @@ export const en = {
     readMore: 'Read more',
     bookConsultation: 'Book a consultation',
     phone: 'Phone',
-    chat: 'Chat',
     email: 'Email',
     officeHours: 'Office hours',
     emailSubject: 'Consultation request',
-    or: 'or',
     skipToContent: 'Skip to content',
-    openMenu: 'Open menu',
-    closeMenu: 'Close menu',
+    menu: 'Menu',
+    copy: 'Copy',
+    copied: 'Copied',
+    copyEmail: 'Copy the email address',
     otherLanguageName: 'Italiano',
     mainNavigation: 'Main navigation',
   },
 
   // Homepage
   home: {
-    title: 'Ferrini Law Firm - Professional legal services',
+    title: 'Criminal defense lawyers in Cesena and Forlì',
     seo: 'Expert criminal lawyers in Cesena and Forlì. Law firm specialized in criminal law, traffic offenses and corporate criminal law with over 25 years of experience.',
     description:
       'Specialized in criminal law for over 25 years. Offices in Cesena and Forlì; we represent clients before the Courts of Forlì and Rimini and throughout Italy.',
@@ -85,7 +85,6 @@ export const en = {
       ],
     },
     about: {
-      title: 'Why choose Ferrini Law Firm',
       experience: 'Over 25 years of legal experience',
       personalized: 'Personalized approach for every case',
       results: 'Consolidated reputation thanks to concrete results',
@@ -105,6 +104,7 @@ export const en = {
   // Team
   team: {
     title: 'Legal professionals for every need',
+    seoTitle: 'Our lawyers',
     seo: 'Qualified criminal lawyers from Ferrini Law Firm. Team of professionals expert in criminal law, traffic offenses and corporate criminal law in Cesena and Forlì.',
     description:
       'Our firm is founded on competence, integrity and dedication, values that guide our every action to ensure excellent results and personalized protection for our clients.',
@@ -114,7 +114,12 @@ export const en = {
       reports: 'Main talks and reports',
       specializations: 'Specializations',
       getInTouch: 'Contact',
-      scheduleConsultation: 'Schedule a consultation with {name} to discuss your legal needs.',
+      scheduleConsultation:
+        'To book an appointment with {name}, call the office, message us on WhatsApp or send an email.',
+      callStudio: 'Call the office',
+      writeEmail: 'Send an email',
+      studioPhone: 'Cesena office',
+      studioWhatsApp: 'office WhatsApp',
       backToTeam: 'Back to the team',
       needLegalAssistance: 'Need legal assistance?',
       teamReadyToHelp: 'Our expert team is ready to help you with your legal needs.',
@@ -260,15 +265,15 @@ export const en = {
     seo: 'Contact Ferrini Law Firm for legal consultation. Criminal lawyers in Cesena and Forlì specialized in criminal law and legal assistance.',
     description: 'Get in touch with our legal team for professional advice and representation.',
     info: {
-      title: 'Contact us',
-      subtitle: 'Send us an email to receive help',
+      channelsTitle: 'Call or write to us',
+      subtitle: 'If you write to us',
       description:
-        'To provide you with the best possible assistance from the first appointment, include the following information in your email:',
+        'To provide you with the best possible assistance from the first appointment, include the following information in your message:',
       instructions: ['Full name', 'Phone number', 'Brief description of what happened'],
       notes: 'You will be contacted as soon as possible by our team. Note that our team will speak Italian.',
-      submit: 'Send an email',
       submitWA: 'Contact via WhatsApp',
       detailsTitle: 'Contact information',
+      officesTitle: 'Offices and hours',
     },
   },
 
@@ -296,7 +301,6 @@ export const en = {
     contact: {
       title: 'Need directions?',
       description: 'Call us for detailed directions or to schedule an appointment.',
-      callNow: 'Call now',
     },
   },
 
@@ -306,8 +310,6 @@ export const en = {
     quickLinks: 'Links',
     email: 'info@studiolegaleferrini.com',
     copyright: 'All rights reserved.',
-    privacyPolicy: 'Privacy policy',
-    termsOfService: 'Terms of service',
     officeHours: 'Office hours',
     officeHoursDescription: 'We receive from Monday to Friday by appointment only.',
     vatLabel: 'VAT',

@@ -7,7 +7,7 @@ const { title, description } = Astro.props;
 ---
 
 <section class="border-b border-line bg-paper">
-  <div class="container-page reveal py-14 md:py-20">
+  <div class="container-page reveal py-10 md:py-20">
     <slot name="before" />
     <h1 class="max-w-3xl text-4xl text-navy md:text-5xl">{title}</h1>
     {description && <p class="mt-5 max-w-2xl text-lg text-muted md:text-xl">{description}</p>}

@@ -156,16 +156,10 @@
     background: var(--color-gold);
     color: var(--color-navy);
   }
-  .btn-gold:hover {
-    background: color-mix(in oklch, var(--color-gold), white 22%);
-  }
 
   .btn-navy {
     background: var(--color-navy);
     color: #fff;
-  }
-  .btn-navy:hover {
-    background: var(--color-navy-light);
   }
 
   /* WhatsApp brand green, darkened for AA contrast with white text */
@@ -173,18 +167,11 @@
     background: #075e54;
     color: #fff;
   }
-  .btn-whatsapp:hover {
-    background: #0a7a6d;
-  }
 
   /* Outline button for dark surfaces */
   .btn-outline-light {
     border-color: color-mix(in oklch, var(--color-gold), transparent 40%);
     color: #fff;
-  }
-  .btn-outline-light:hover {
-    border-color: var(--color-gold);
-    background: color-mix(in oklch, var(--color-gold), transparent 88%);
   }
 
   /* Outline button for light surfaces */
@@ -193,18 +180,12 @@
     color: var(--color-navy);
     background: #fff;
   }
-  .btn-outline:hover {
-    border-color: var(--color-navy);
-  }
 
   .link {
     color: var(--color-navy);
     text-decoration: underline;
     text-decoration-color: color-mix(in oklch, var(--color-navy), transparent 65%);
     transition: text-decoration-color 160ms ease;
-  }
-  .link:hover {
-    text-decoration-color: currentColor;
   }
 
   .link-arrow {
@@ -217,11 +198,34 @@
   .link-arrow svg {
     transition: translate 200ms var(--ease-out-expo);
   }
-  .link-arrow:hover svg {
-    translate: 0.25rem 0;
-  }
-  .link-arrow-back:hover svg {
-    translate: -0.25rem 0;
+
+  /* Hover styles only where a real pointer can hover: on touch screens a tap would leave them stuck */
+  @media (hover: hover) {
+    .btn-gold:hover {
+      background: color-mix(in oklch, var(--color-gold), white 22%);
+    }
+    .btn-navy:hover {
+      background: var(--color-navy-light);
+    }
+    .btn-whatsapp:hover {
+      background: #0a7a6d;
+    }
+    .btn-outline-light:hover {
+      border-color: var(--color-gold);
+      background: color-mix(in oklch, var(--color-gold), transparent 88%);
+    }
+    .btn-outline:hover {
+      border-color: var(--color-navy);
+    }
+    .link:hover {
+      text-decoration-color: currentColor;
+    }
+    .link-arrow:hover svg {
+      translate: 0.25rem 0;
+    }
+    .link-arrow-back:hover svg {
+      translate: -0.25rem 0;
+    }
   }
 }
 

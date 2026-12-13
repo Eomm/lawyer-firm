@@ -18,7 +18,7 @@ For specific cases, compliance questions, or binding interpretations of Italian 
 
 ## Italian
 
-- [Homepage](/it/): Pagina principale in lingua italiana con panoramica dello Studio, valori, aree di attività e accesso alle sezioni principali.
+- [Homepage](/it): Pagina principale in lingua italiana con panoramica dello Studio, valori, aree di attività e accesso alle sezioni principali.
 - [Team](/it/team): Pagina di presentazione del team legale, con ruoli e organizzazione interna dello Studio.
 - [Profilo Luca Ferrini](/it/team/luca-ferrini): Profilo professionale dell’Avv. Luca Ferrini, con esperienza, specializzazioni e ambiti di attività.
 - [Profilo Giordana Pasini](/it/team/giordana-pasini): Biografia e ruolo dell’Avv. Giordana Pasini all’interno dello Studio.
@@ -31,7 +31,7 @@ For specific cases, compliance questions, or binding interpretations of Italian 
 
 English web pages
 
-- [Homepage](/en/): Main landing page with an overview of the firm, key value propositions, and navigation to all sections.
+- [Homepage](/en): Main landing page with an overview of the firm, key value propositions, and navigation to all sections.
 - [Team overview](/en/team): Overview of the legal team, roles, and professional structure of the firm.
 - [Luca Ferrini profile](/en/team/luca-ferrini): Professional profile of Avv. Luca Ferrini, including experience and key practice areas.
 - [Giordana Pasini profile](/en/team/giordana-pasini): Profile of Avv. Giordana Pasini with background and responsibilities.

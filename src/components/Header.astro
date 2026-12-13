@@ -71,7 +71,7 @@ const langSwitchPath = currentPath.match(/^\/(en|it)(\/|$)/)
         hreflang={otherLang}
         lang={otherLang}
         class="text-sm font-semibold tracking-wide text-muted hover:text-navy"
-        aria-label={t.common.otherLanguageName}
+        aria-label={`${otherLang.toUpperCase()} – ${t.common.otherLanguageName}`}
       >
         {otherLang.toUpperCase()}
       </a>
@@ -80,14 +80,12 @@ const langSwitchPath = currentPath.match(/^\/(en|it)(\/|$)/)
       </a>
     </div>
 
+    <!-- popovertarget: the browser handles aria-expanded, Esc and click-outside (light dismiss) -->
     <button
       type="button"
       class="menu-toggle -mr-2 inline-flex size-11 items-center justify-center rounded-md text-navy nav:hidden"
-      aria-controls="mobile-menu"
-      aria-expanded="false"
-      data-label-open={t.common.openMenu}
-      data-label-close={t.common.closeMenu}
-      aria-label={t.common.openMenu}
+      popovertarget="mobile-menu"
+      aria-label={t.common.menu}
     >
       <svg
         class="size-6"
@@ -99,12 +97,16 @@ const langSwitchPath = currentPath.match(/^\/(en|it)(\/|$)/)
         aria-hidden="true"
       >
         <path class="menu-icon-open" d="M4 7h16M4 12h16M4 17h16"></path>
-        <path class="menu-icon-close hidden" d="M6 6l12 12M18 6L6 18"></path>
+        <path class="menu-icon-close" d="M6 6l12 12M18 6L6 18"></path>
       </svg>
     </button>
   </nav>
 
-  <div id="mobile-menu" class="border-t border-line bg-white nav:hidden" hidden>
+  <div
+    id="mobile-menu"
+    popover
+    class="mobile-menu inset-x-0 top-16 bottom-auto m-0 max-h-[calc(100dvh-4rem)] w-full max-w-none overflow-y-auto border-0 border-t border-line bg-white p-0 text-ink shadow-lg backdrop:bg-navy/25 nav:hidden"
+  >
     <ul class="container-page divide-y divide-line py-2" role="list">
       {
         navItems.map(item => (
@@ -135,32 +137,54 @@ const langSwitchPath = currentPath.match(/^\/(en|it)(\/|$)/)
   </div>
 </header>
 
-<script>
-  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
-  const menu = document.getElementById('mobile-menu');
-
-  function setOpen(open: boolean) {
-    if (!toggle || !menu) {
-      return;
-    }
-    menu.hidden = !open;
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '');
-    toggle.querySelector('.menu-icon-open')?.classList.toggle('hidden', open);
-    toggle.querySelector('.menu-icon-close')?.classList.toggle('hidden', !open);
+<style>
+  /* Icon swap follows the popover state, no JS needed */
+  .menu-icon-close {
+    display: none;
+  }
+  header:has(.mobile-menu:popover-open) .menu-icon-open {
+    display: none;
+  }
+  header:has(.mobile-menu:popover-open) .menu-icon-close {
+    display: inline;
   }
 
-  toggle?.addEventListener('click', () => setOpen(menu?.hidden ?? false));
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menu && !menu.hidden) {
-      setOpen(false);
-      toggle?.focus();
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-menu {
+      transition:
+        opacity 200ms var(--ease-out-expo),
+        translate 200ms var(--ease-out-expo),
+        overlay 200ms allow-discrete,
+        display 200ms allow-discrete;
+      opacity: 0;
+      translate: 0 -0.5rem;
     }
-  });
+    .mobile-menu:popover-open {
+      opacity: 1;
+      translate: 0 0;
+    }
+    @starting-style {
+      .mobile-menu:popover-open {
+        opacity: 0;
+        translate: 0 -0.5rem;
+      }
+    }
+  }
+
+  /* Browsers without the Popover API would show the menu permanently: keep it hidden there */
+  @supports not selector(:popover-open) {
+    .mobile-menu {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const menu = document.getElementById('mobile-menu');
   // Close the menu when the viewport grows past the mobile breakpoint
   window.matchMedia('(min-width: 56rem)').addEventListener('change', event => {
-    if (event.matches) {
-      setOpen(false);
+    if (event.matches && menu?.matches(':popover-open')) {
+      menu.hidePopover();
     }
   });
 </script>

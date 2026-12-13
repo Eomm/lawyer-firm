@@ -13,21 +13,21 @@ export const it = {
     readMore: 'Leggi di più',
     bookConsultation: 'Prenota una consulenza',
     phone: 'Telefono',
-    chat: 'Chat',
     email: 'Email',
     officeHours: 'Orari di apertura',
     emailSubject: 'Richiesta consulenza',
-    or: 'oppure',
     skipToContent: 'Vai al contenuto',
-    openMenu: 'Apri il menu',
-    closeMenu: 'Chiudi il menu',
+    menu: 'Menu',
+    copy: 'Copia',
+    copied: 'Copiato',
+    copyEmail: "Copia l'indirizzo email",
     otherLanguageName: 'English',
     mainNavigation: 'Navigazione principale',
   },
 
   // Homepage
   home: {
-    title: 'Studio Legale Ferrini - Servizi Legali Professionali',
+    title: 'Avvocati penalisti a Cesena e Forlì',
     seo: "Avvocati penalisti Cesena e Forlì. Studio legale specializzato in diritto penale, reati stradali e diritto penale d'impresa con oltre 25 anni di esperienza.",
     description:
       'Specializzati in diritto penale da oltre 25 anni. Sedi a Cesena e Forlì; assistiamo i clienti davanti ai Tribunali di Forlì e Rimini e in tutta Italia.',
@@ -86,7 +86,6 @@ export const it = {
       ],
     },
     about: {
-      title: 'Perché scegliere lo Studio Legale Ferrini',
       experience: 'Oltre 25 anni di esperienza legale',
       personalized: 'Approccio personalizzato per ogni caso',
       results: 'Reputazione consolidata grazie a risultati concreti',
@@ -106,6 +105,7 @@ export const it = {
   // Team
   team: {
     title: 'Professionisti legali per ogni esigenza',
+    seoTitle: 'Gli avvocati dello studio',
     seo: "Avvocati penalisti qualificati dello Studio Legale Ferrini. Team di professionisti esperti in diritto penale, reati stradali e diritto penale d'impresa a Cesena e Forlì.",
     description:
       'Il nostro studio si fonda su competenza, integrità e dedizione, valori che guidano ogni nostra azione per garantire risultati eccellenti e una tutela personalizzata ai nostri clienti.',
@@ -115,7 +115,12 @@ export const it = {
       reports: 'Principali interventi e relazioni',
       specializations: 'Aree di attività prevalente',
       getInTouch: 'Contatta',
-      scheduleConsultation: 'Prenota una consulenza con {name} per discutere delle tue esigenze legali.',
+      scheduleConsultation:
+        "Per fissare un appuntamento con {name} chiama lo studio, scrivici su WhatsApp o manda un'email.",
+      callStudio: 'Chiama lo studio',
+      writeEmail: "Scrivi un'email",
+      studioPhone: 'sede di Cesena',
+      studioWhatsApp: 'WhatsApp dello studio',
       backToTeam: 'Torna al team',
       needLegalAssistance: 'Hai bisogno di assistenza legale?',
       teamReadyToHelp: 'Il nostro team esperto è pronto ad aiutarti con le tue esigenze legali.',
@@ -297,8 +302,8 @@ d'ufficio e nell'Elenco degli avvocati abilitati al patrocinio a spese dello Sta
     seo: 'Contatta Studio Legale Ferrini per consulenza legale. Avvocati penalisti a Cesena e Forlì specializzati in diritto penale e assistenza legale.',
     description: 'Mettiti in contatto con il nostro team legale per consulenza e rappresentanza professionale.',
     info: {
-      title: 'Contattaci',
-      subtitle: 'Scrivici per ricevere aiuto',
+      channelsTitle: 'Chiamaci o scrivici',
+      subtitle: 'Se ci scrivi',
       description:
         'Per fornirti la migliore assistenza possibile fin dal primo appuntamento, includi nel tuo messaggio le seguenti informazioni:',
       instructions: [
@@ -307,9 +312,9 @@ d'ufficio e nell'Elenco degli avvocati abilitati al patrocinio a spese dello Sta
         'Breve descrizione di cosa è accaduto',
       ],
       notes: 'Verrai ricontattato al più presto dal nostro team.',
-      submit: 'Invia email',
       submitWA: 'Scrivici in chat',
       detailsTitle: 'Informazioni di contatto',
+      officesTitle: 'Sedi e orari',
     },
   },
 
@@ -337,7 +342,6 @@ d'ufficio e nell'Elenco degli avvocati abilitati al patrocinio a spese dello Sta
     contact: {
       title: 'Hai bisogno di indicazioni?',
       description: 'Chiamaci per indicazioni dettagliate o per fissare un appuntamento.',
-      callNow: 'Chiama ora',
     },
   },
 
@@ -347,8 +351,6 @@ d'ufficio e nell'Elenco degli avvocati abilitati al patrocinio a spese dello Sta
     quickLinks: 'Link',
     email: 'info@studiolegaleferrini.com',
     copyright: 'Tutti i diritti riservati.',
-    privacyPolicy: 'Privacy Policy',
-    termsOfService: 'Termini di Servizio',
     officeHours: 'Orari di apertura',
     officeHoursDescription:
       'Riceviamo dal lunedì al venerdì solo su appuntamento. Per emergenze siamo disponibili anche nel fine settimana.',

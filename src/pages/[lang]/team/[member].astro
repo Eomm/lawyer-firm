@@ -5,7 +5,7 @@ import Footer from '@/components/Footer.astro';
 import Icon from '@/components/Icon.astro';
 import { Image } from 'astro:assets';
 import { getTranslations, type Language } from '@/i18n';
-import { mailHref } from '@/lib/contact';
+import { formatMobile, mailHref, telHref, whatsappHref } from '@/lib/contact';
 import { getMember, memberIds, type MemberId } from '@/lib/team';
 
 export function getStaticPaths() {
@@ -20,8 +20,11 @@ const currentPath = `${baseUrl}${lang}/team/${member}`;
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
 
 const person = getMember(lang, member);
-const pageTitle = `${person.name} - ${t.team.title}`;
+const pageTitle = `${person.name} – ${person.title}`;
 const contactHref = mailHref(person.email, t.common.emailSubject);
+// Phone and WhatsApp are the studio's (Cesena office): lawyers don't publish personal numbers
+const phoneHref = telHref(t.home.cta.phone);
+const chatHref = whatsappHref(t.home.cta.whatsapp);
 
 const sections = [
   { title: t.team.memberDetail.specializations, items: person.specializations },
@@ -66,35 +69,66 @@ const jsonLd = [
         </ol>
       </nav>
 
-      <div class="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <aside class="lg:col-span-4">
+      <!--
+        DOM order = reading order on mobile: name, photo + contacts, bio.
+        From lg the aside moves to the left column and spans both rows.
+      -->
+      <div class="mt-10 grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
+        <header class="reveal lg:col-span-8 lg:col-start-5">
+          <h1 class="text-5xl text-navy md:text-6xl">{person.name}</h1>
+          <p class="mt-3 text-xl font-semibold text-gold-deep">{person.title}</p>
+        </header>
+
+        <aside class="lg:col-span-4 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <div class="lg:sticky lg:top-28">
             <Image
               src={person.full}
               alt={person.name}
-              widths={[400, 640, 900]}
-              sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 60vw, 100vw"
+              widths={[400, 560, 720, 900]}
+              sizes="(min-width: 64rem) 30vw, min(calc(100vw - 2.5rem), 28rem)"
               loading="eager"
               fetchpriority="high"
               class="aspect-[4/5] w-full max-w-md rounded-lg bg-line object-cover object-top lg:aspect-[3/4]"
             />
             <div class="mt-6 max-w-md border-t border-line pt-6">
               <h2 class="font-sans text-sm font-semibold text-muted">{t.team.memberDetail.contactInformation}</h2>
-              <a href={contactHref} class="link mt-2 inline-flex items-center gap-2 break-all">
-                <Icon name="Mail" size={16} class="shrink-0 text-gold-deep" />
-                {person.email}
-              </a>
+              <ul class="mt-3 space-y-2" role="list">
+                <li>
+                  <a href={contactHref} class="link inline-flex items-center gap-2 break-all">
+                    <Icon name="Mail" size={16} class="shrink-0 text-gold-deep" />
+                    {person.email}
+                  </a>
+                </li>
+                <li>
+                  <a href={phoneHref} class="link inline-flex items-center gap-2 tabular-nums">
+                    <Icon name="Phone" size={16} class="shrink-0 text-gold-deep" />
+                    <span>
+                      {t.home.cta.phone}
+                      <span class="text-muted">({t.team.memberDetail.studioPhone})</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={chatHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link inline-flex items-center gap-2 tabular-nums"
+                  >
+                    <Icon name="WhatsApp" size={16} class="shrink-0 text-gold-deep" />
+                    <span>
+                      {formatMobile(t.home.cta.whatsapp)}
+                      <span class="text-muted">({t.team.memberDetail.studioWhatsApp})</span>
+                    </span>
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
         </aside>
 
-        <article class="lg:col-span-8">
-          <header class="reveal">
-            <h1 class="text-5xl text-navy md:text-6xl">{person.name}</h1>
-            <p class="mt-3 text-xl font-semibold text-gold-deep">{person.title}</p>
-          </header>
-
-          <div class="prose-bio mt-10 max-w-[68ch] text-lg text-ink" set:html={person.fullBio} />
+        <article class="lg:col-span-8 lg:col-start-5">
+          <div class="prose-bio max-w-[68ch] text-lg text-ink" set:html={person.fullBio} />
 
           {
             sections.map(section => (
@@ -112,10 +146,20 @@ const jsonLd = [
           <section class="mt-16 max-w-[68ch] rounded-lg bg-paper p-8 md:p-10">
             <h2 class="text-2xl text-navy">{t.team.memberDetail.getInTouch} {person.name}</h2>
             <p class="mt-3 text-muted">{t.team.memberDetail.scheduleConsultation.replace('{name}', person.name)}</p>
-            <a href={contactHref} class="btn btn-navy mt-6">
-              <Icon name="Mail" size={18} />
-              {t.common.bookConsultation}
-            </a>
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a href={phoneHref} class="btn btn-navy">
+                <Icon name="Phone" size={18} />
+                {t.team.memberDetail.callStudio}
+              </a>
+              <a href={chatHref} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                <Icon name="WhatsApp" size={18} />
+                {t.contact.info.submitWA}
+              </a>
+              <a href={contactHref} class="btn btn-outline">
+                <Icon name="Mail" size={18} />
+                {t.team.memberDetail.writeEmail}
+              </a>
+            </div>
           </section>
 
           <a href={`${baseUrl}${lang}/team`} class="link-arrow link-arrow-back mt-12">
