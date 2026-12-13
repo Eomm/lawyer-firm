@@ -59,6 +59,11 @@ jobs:
           WEBSITE_BUILD: https://studiolegaleferrini.com
           PUBLIC_GA_MEASUREMENT_ID: G-G36360CYVM
 
+      # The ARGO host serves static files with nginx defaults: /it/team is resolved as the
+      # folder it/team/ (index.html), not it/team.html. Mirror every page there.
+      - name: Mirror pages as folder/index.html for the FTP host
+        run: node scripts/mirror-directory-index.mjs dist
+
       - name: Upload FTP artifact
         uses: actions/upload-artifact@v7
         with:
