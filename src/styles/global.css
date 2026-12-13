@@ -170,7 +170,7 @@
 
   /* Outline button for dark surfaces */
   .btn-outline-light {
-    border-color: color-mix(in oklch, var(--color-gold), transparent 40%);
+    border-color: color-mix(in oklab, var(--color-gold), transparent 40%);
     color: #fff;
   }
 
@@ -184,7 +184,7 @@
   .link {
     color: var(--color-navy);
     text-decoration: underline;
-    text-decoration-color: color-mix(in oklch, var(--color-navy), transparent 65%);
+    text-decoration-color: color-mix(in oklab, var(--color-navy), transparent 65%);
     transition: text-decoration-color 160ms ease;
   }
 
@@ -219,7 +219,7 @@
   /* Hover styles only where a real pointer can hover: on touch screens a tap would leave them stuck */
   @media (hover: hover) {
     .btn-gold:hover {
-      background: color-mix(in oklch, var(--color-gold), white 22%);
+      background: color-mix(in oklab, var(--color-gold), white 22%);
     }
     .btn-navy:hover {
       background: var(--color-navy-light);
@@ -229,7 +229,7 @@
     }
     .btn-outline-light:hover {
       border-color: var(--color-gold);
-      background: color-mix(in oklch, var(--color-gold), transparent 88%);
+      background: color-mix(in oklab, var(--color-gold), transparent 88%);
     }
     .btn-outline:hover {
       border-color: var(--color-navy);
