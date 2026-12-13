@@ -29,7 +29,8 @@ export const en = {
   home: {
     title: 'Ferrini Law Firm - Professional legal services',
     seo: 'Expert criminal lawyers in Cesena and Forlì. Law firm specialized in criminal law, traffic offenses and corporate criminal law with over 25 years of experience.',
-    description: 'Expert legal representation in Cesena and Rimini. Specialized in criminal law for over 25 years.',
+    description:
+      'Specialized in criminal law for over 25 years. Offices in Cesena and Forlì; we represent clients before the Courts of Forlì and Rimini and throughout Italy.',
     hero: {
       title: 'Criminal law, our work for 25 years',
       subtitle:

@@ -3,6 +3,7 @@
 > Multilingual (Italian/English) informational website for Studio Legale Ferrini, the law firm of Avv. Luca Ferrini and team, providing practice information, team profiles, FAQs, contact details, and office location. Content is for general information only and does not constitute legal advice.
 
 This site is a website for a criminal law firm with offices in Cesena (Viale IV Novembre 145) and Forlì (Corso Giuseppe Garibaldi 29), Emilia-Romagna, Italy.
+Hearings are mainly held at the Courts (Tribunale) of Forlì and Rimini; the firm also assists clients before courts throughout Italy.
 It aims to help potential and existing clients understand the firm's areas of work, meet the legal team, and find practical details.
 
 Pages are available in two languages under language-prefixed paths:

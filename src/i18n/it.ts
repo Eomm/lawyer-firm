@@ -29,7 +29,8 @@ export const it = {
   home: {
     title: 'Studio Legale Ferrini - Servizi Legali Professionali',
     seo: "Avvocati penalisti Cesena e Forlì. Studio legale specializzato in diritto penale, reati stradali e diritto penale d'impresa con oltre 25 anni di esperienza.",
-    description: 'Rappresentanza legale esperta a Cesena e Rimini. Specializzati in diritto penale da oltre 25 anni.',
+    description:
+      'Specializzati in diritto penale da oltre 25 anni. Sedi a Cesena e Forlì; assistiamo i clienti davanti ai Tribunali di Forlì e Rimini e in tutta Italia.',
     hero: {
       title: 'Diritto penale, il nostro lavoro da 25 anni',
       subtitle:

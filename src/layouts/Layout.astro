@@ -54,7 +54,13 @@ const structuredData = {
     addressRegion: 'FC',
     addressCountry: 'IT',
   })),
-  areaServed: 'Emilia-Romagna, Italy',
+  // Offices are in Cesena and Forlì; hearings are mainly at the Courts of Forlì and Rimini
+  areaServed: [
+    { '@type': 'City', name: 'Cesena' },
+    { '@type': 'City', name: 'Forlì' },
+    { '@type': 'City', name: 'Rimini' },
+    { '@type': 'AdministrativeArea', name: 'Emilia-Romagna' },
+  ],
   founder: {
     '@type': 'Person',
     name: 'Avv. Luca Ferrini',
