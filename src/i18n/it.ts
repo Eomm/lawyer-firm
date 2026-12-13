@@ -11,11 +11,18 @@ export const it = {
   // Common
   common: {
     readMore: 'Leggi di più',
-    bookConsultation: 'Prenota una Consulenza',
+    bookConsultation: 'Prenota una consulenza',
     phone: 'Telefono',
     chat: 'Chat',
     email: 'Email',
-    officeHours: 'Orari di Apertura',
+    officeHours: 'Orari di apertura',
+    emailSubject: 'Richiesta consulenza',
+    or: 'oppure',
+    skipToContent: 'Vai al contenuto',
+    openMenu: 'Apri il menu',
+    closeMenu: 'Chiudi il menu',
+    otherLanguageName: 'English',
+    mainNavigation: 'Navigazione principale',
   },
 
   // Homepage
@@ -27,7 +34,8 @@ export const it = {
       title: 'Diritto penale, il nostro lavoro da 25 anni',
       subtitle:
         'Offriamo assistenza legale su misura in ogni ambito del settore penale, sia nella veste della difesa degli indagati·imputati che in quella della persona offesa·parte civile',
-      cta: 'Prenota subito una Consulenza',
+      cta: 'Prenota subito una consulenza',
+      callPrefix: 'oppure chiama',
     },
     services: {
       title: 'Aree di attività',
@@ -36,30 +44,25 @@ export const it = {
           title: 'Diritto penale familiare',
           description:
             'Tutela attenta nelle controversie che coinvolgono dinamiche familiari delicate (stalking, maltrattamenti, ecc.), garantendo supporto legale con sensibilità e rigore giuridico.',
-          icon: 'HeartHandshake',
         },
         {
           title: 'Reati stradali',
           description: `Assistenza qualificata per la difesa in procedimenti connessi a violazioni del codice della strada (guida in stato d'ebbrezza o sotto l'effetto di sostanze stupefacenti, lesioni o omicidi stradali, ecc.), con particolare attenzione alla tutela dei diritti della persona.`,
-          icon: 'CarTaxiFront',
         },
         {
           title: 'Diritto penale tributario',
           description:
             'Offriamo consulenza precisa per gestire complesse questioni fiscali con trasparenza e competenza.',
-          icon: 'FileText',
         },
         {
           title: 'Diritto penale criminale',
           description:
             'Difesa solida e strategica nei procedimenti per reati contro la persona e il patrimonio, sempre orientata a garantire il giusto processo.',
-          // icon: 'Shield',
         },
         {
           title: 'Diritto penale fallimentare',
           description:
             'Consulenza e difesa in ipotesi di reati connessi a procedure concorsuali, salvaguardando gli interessi di imprenditori e professionisti coinvolti.',
-          // icon: 'Building2',
         },
         {
           title: "Diritto penale d'impresa",
@@ -87,6 +90,10 @@ export const it = {
       personalized: 'Approccio personalizzato per ogni caso',
       results: 'Reputazione consolidata grazie a risultati concreti',
     },
+    team: {
+      title: 'Le persone dello studio',
+      cta: 'Conosci il team',
+    },
     cta: {
       title: 'Hai bisogno di assistenza legale?',
       description: 'Contattaci oggi per una consulenza con il nostro team legale esperto.',
@@ -102,14 +109,14 @@ export const it = {
     description:
       'Il nostro studio si fonda su competenza, integrità e dedizione, valori che guidano ogni nostra azione per garantire risultati eccellenti e una tutela personalizzata ai nostri clienti.',
     memberDetail: {
-      contactInformation: 'Informazioni di Contatto',
+      contactInformation: 'Informazioni di contatto',
       publications: 'Principali pubblicazioni',
       reports: 'Principali interventi e relazioni',
       specializations: 'Aree di attività prevalente',
       getInTouch: 'Contatta',
       scheduleConsultation: 'Prenota una consulenza con {name} per discutere delle tue esigenze legali.',
-      backToTeam: 'Torna al Team',
-      needLegalAssistance: 'Hai Bisogno di Assistenza Legale?',
+      backToTeam: 'Torna al team',
+      needLegalAssistance: 'Hai bisogno di assistenza legale?',
       teamReadyToHelp: 'Il nostro team esperto è pronto ad aiutarti con le tue esigenze legali.',
     },
     members: {
@@ -241,7 +248,7 @@ d'ufficio e nell'Elenco degli avvocati abilitati al patrocinio a spese dello Sta
 
   // FAQ
   faq: {
-    title: 'Domande Frequenti',
+    title: 'Domande frequenti',
     seo: 'Domande frequenti su servizi legali e diritto penale. Consulenza avvocato penalista a Cesena e Forlì - Studio Legale Ferrini.',
     description: 'Trova risposte alle domande legali più comuni e scopri di più sui nostri servizi.',
     items: [
@@ -294,13 +301,14 @@ d'ufficio e nell'Elenco degli avvocati abilitati al patrocinio a spese dello Sta
       description:
         'Per fornirti la migliore assistenza possibile fin dal primo appuntamento, includi nel tuo messaggio le seguenti informazioni:',
       instructions: [
-        'Nome e Cognome', //
-        'Numero di Telefono',
+        'Nome e cognome', //
+        'Numero di telefono',
         'Breve descrizione di cosa è accaduto',
       ],
       notes: 'Verrai ricontattato al più presto dal nostro team.',
-      submit: 'Invia Email',
-      submitWA: 'Scrivici in Chat',
+      submit: 'Invia email',
+      submitWA: 'Scrivici in chat',
+      detailsTitle: 'Informazioni di contatto',
     },
   },
 
@@ -328,7 +336,7 @@ d'ufficio e nell'Elenco degli avvocati abilitati al patrocinio a spese dello Sta
     contact: {
       title: 'Hai bisogno di indicazioni?',
       description: 'Chiamaci per indicazioni dettagliate o per fissare un appuntamento.',
-      callNow: 'Chiama Ora',
+      callNow: 'Chiama ora',
     },
   },
 

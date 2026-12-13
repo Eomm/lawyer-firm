@@ -36,8 +36,10 @@ src/
 │   └── it.ts          # Italian translations
 └── content/            # Content collections (for future use)
 
+src/assets/images/      # Photos (optimized at build time by astro:assets)
+src/lib/                # Contact link helpers, team data
+
 public/
-├── images/             # Static images
 ├── favicon.svg         # Site favicon
 └── robots.txt         # SEO robots file
 ```
@@ -52,7 +54,7 @@ public/
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 22+
 - npm or yarn
 
 ### Installation
@@ -129,21 +131,23 @@ The website supports English and Italian through:
 - **Semantic HTML** structure
 - **Unique meta titles and descriptions** per page/language
 - **Open Graph and Twitter Card** meta tags
-- **Structured data** (JSON-LD) for LocalBusiness
+- **Structured data** (JSON-LD): LegalService, FAQPage, Person, BreadcrumbList
 - **Hreflang tags** for international SEO
 - **Optimized images** with responsive formats
 - **Fast loading** with static generation
 
 ## 🖼️ Images
 
-Place team member photos in `public/images/`:
+Photos live in `src/assets/images/` and are wired to team members in `src/lib/team.ts`.
+Astro resizes them and serves AVIF/WebP at build time, so only optimized variants end up in `dist/`.
+The social sharing image (Open Graph, 1200×630 JPEG) is generated from `gustice.avif` in `src/layouts/Layout.astro`.
 
-- `luca-ferrini.jpg` - Luca Ferrini photo
-- `giordana-pasini.jpg` - Giordana Pasini photo
-- `vanessa-maraldi.jpg` - Vanessa Maraldi photo
-- `og-image.jpg` - Social media sharing image
+## 🎨 Design system
 
-Images are automatically optimized by Astro's built-in image service.
+- Tokens (colors, fonts, breakpoint) are declared in `src/styles/global.css` under `@theme`.
+- Fonts are self-hosted via Fontsource (Source Serif 4 for headings, Public Sans for text): no third-party font requests.
+- Use `text-gold-deep` for gold text on light backgrounds; `text-gold` only on navy (contrast).
+- Shared building blocks: `PageHeader`, `ContactBand`, `BrandMark`, `.btn-*` and `.link` classes.
 
 ## 📞 Contact Information
 

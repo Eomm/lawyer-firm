@@ -2,214 +2,129 @@
 import Layout from '@/layouts/Layout.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
-import { Image } from 'astro:assets';
 import Icon from '@/components/Icon.astro';
+import { Image } from 'astro:assets';
 import { getTranslations, type Language } from '@/i18n';
+import { mailHref } from '@/lib/contact';
+import { getMember, memberIds, type MemberId } from '@/lib/team';
 
-// Import member detail images
-import ferriniLongImage from '/public/images/ferrini-long.png';
-import giordanaLongImage from '/public/images/giordana-long.png';
-import maraldiLongImage from '/public/images/maraldi-long.jpg';
-
-// This is a static paths function to generate pages for each team member in each language
-// It can't use memberData directly because Astro needs to statically analyze the return value
-export async function getStaticPaths() {
-  const languages = ['en', 'it'];
-  const members = ['luca-ferrini', 'giordana-pasini', 'vanessa-maraldi'];
-
-  return languages.flatMap(lang =>
-    members.map(member => ({
-      params: { lang, member },
-    }))
-  );
+export function getStaticPaths() {
+  const languages: Language[] = ['en', 'it'];
+  return languages.flatMap(lang => memberIds.map(member => ({ params: { lang, member } })));
 }
 
-const { lang, member } = Astro.params as { lang: Language; member: string };
+const { lang, member } = Astro.params as { lang: Language; member: MemberId };
 const t = getTranslations(lang);
 const baseUrl = import.meta.env.BASE_URL || '';
 const currentPath = `${baseUrl}${lang}/team/${member}`;
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
 
-// Get member data
-const memberData = {
-  'luca-ferrini': {
-    ...t.team.members['luca-ferrini'],
-    image: ferriniLongImage,
-  },
-  'giordana-pasini': {
-    ...t.team.members['giordana-pasini'],
-    image: giordanaLongImage,
-  },
-  'vanessa-maraldi': {
-    ...t.team.members['vanessa-maraldi'],
-    image: maraldiLongImage,
-  },
-};
+const person = getMember(lang, member);
+const pageTitle = `${person.name} - ${t.team.title}`;
+const contactHref = mailHref(person.email, t.common.emailSubject);
 
-const currentMember = memberData[member as keyof typeof memberData] as any;
-const pageTitle = `${currentMember.name} - ${t.team.title}`;
+const sections = [
+  { title: t.team.memberDetail.specializations, items: person.specializations },
+  { title: t.team.memberDetail.publications, items: person.publications },
+  { title: t.team.memberDetail.reports, items: person.reports },
+].filter(section => section.items?.length);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: person.name,
+    jobTitle: person.title,
+    email: person.email,
+    url: `${siteUrl}${currentPath}`,
+    worksFor: { '@type': 'LegalService', name: 'Studio Legale Ferrini', url: siteUrl },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${siteUrl}${baseUrl}${lang}` },
+      { '@type': 'ListItem', position: 2, name: t.nav.team, item: `${siteUrl}${baseUrl}${lang}/team` },
+      { '@type': 'ListItem', position: 3, name: person.name },
+    ],
+  },
+];
 ---
 
-<Layout title={pageTitle} description={currentMember.seo} lang={lang} currentPath={currentPath}>
+<Layout title={pageTitle} description={person.seo} lang={lang} currentPath={currentPath} jsonLd={jsonLd}>
   <Header lang={lang} currentPath={currentPath} />
 
-  <main>
-    <!-- Breadcrumb -->
-    <nav class="bg-gray-50 py-4" aria-label="Breadcrumb">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ol class="flex items-center space-x-2 text-sm">
-          <li>
-            <a href={`/${lang}`} class="text-navy hover:text-gold transition-colors duration-200" title={t.nav.home}>
-              {t.nav.home}
-            </a>
-          </li>
-          <li class="text-gray-400">/</li>
-          <li>
-            <a
-              href={`${baseUrl}${lang}/team`}
-              class="text-navy hover:text-gold transition-colors duration-200"
-              title={t.nav.team}
-            >
-              {t.nav.team}
-            </a>
-          </li>
-          <li class="text-gray-400">/</li>
-          <li class="text-gray-600">{currentMember.name}</li>
+  <main id="main" class="flex-1">
+    <div class="container-page pt-8 pb-20 lg:pt-12 lg:pb-28">
+      <nav aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-x-2 text-sm text-muted" role="list">
+          <li><a href={`${baseUrl}${lang}`} class="hover:text-navy">{t.nav.home}</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href={`${baseUrl}${lang}/team`} class="hover:text-navy">{t.nav.team}</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-ink">{person.name}</li>
         </ol>
-      </div>
-    </nav>
+      </nav>
 
-    <!-- Profile Section -->
-    <section class="py-6">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          <!-- Photo -->
-          <div class="lg:col-span-1">
-            <div class="sticky top-8">
-              <Image
-                src={currentMember.image}
-                alt={currentMember.name}
-                class="w-full rounded-xl shadow-lg object-cover object-top max-h-[350px] sm:max-h-[500px]"
-                loading="eager"
-                fetchpriority="high"
-              />
-              <div class="mt-6 bg-gray-50 rounded-xl p-6 border border-navy/10">
-                <h3 class="text-lg font-semibold text-navy mb-4">
-                  {t.team.memberDetail.contactInformation}
-                </h3>
-                <div class="space-y-3 text-sm">
-                  <!-- <div class="flex items-center">
-                    <Icon name="Phone" class="w-4 h-4 mr-3 text-gold flex-shrink-0" size={16} />
-                    <a
-                      href={`tel:${t.home.cta.phone}`}
-                      class="text-navy hover:text-gold transition-colors duration-200"
-                    >
-                      {t.home.cta.phone}
-                    </a>
-                  </div> -->
-                  <div class="flex items-center">
-                    <Icon name="Mail" class="w-4 h-4 mr-3 text-gold flex-shrink-0" size={16} />
-                    <a
-                      href=`mailto:${currentMember.email}?subject=Richiesta%20consulenza`
-                      class="text-navy hover:text-gold transition-colors duration-200"
-                      title={currentMember.email}
-                    >
-                      {currentMember.email}
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Content -->
-          <div class="lg:col-span-2">
-            <h1 class="text-4xl md:text-5xl font-bold text-navy mb-4">
-              {currentMember.name}
-            </h1>
-            <p class="text-xl text-gold font-semibold mb-8">
-              {currentMember.title}
-            </p>
-
-            <!-- Full Bio -->
-            <div
-              class="leading-relaxed prose prose-lg max-w-none mb-12 text-gray-700 [&>p]:mb-4"
-              set:html={currentMember.fullBio}
+      <div class="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <aside class="lg:col-span-4">
+          <div class="lg:sticky lg:top-28">
+            <Image
+              src={person.full}
+              alt={person.name}
+              widths={[400, 640, 900]}
+              sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 60vw, 100vw"
+              loading="eager"
+              fetchpriority="high"
+              class="aspect-[4/5] w-full max-w-md rounded-lg bg-line object-cover object-top lg:aspect-[3/4]"
             />
-
-            {
-              currentMember.publications && (
-                <div class="mb-8">
-                  <h3 class="text-2xl font-bold text-navy mb-4">{t.team.memberDetail.publications}</h3>
-                  <ul class="list-disc pl-6 space-y-2 text-gray-700">
-                    {currentMember.publications.map((pub: string) => (
-                      <li>{pub}</li>
-                    ))}
-                  </ul>
-                </div>
-              )
-            }
-
-            {
-              currentMember.reports && (
-                <div class="mb-8">
-                  <h3 class="text-2xl font-bold text-navy mb-4">{t.team.memberDetail.reports}</h3>
-                  <ul class="list-disc pl-6 space-y-2 text-gray-700">
-                    {currentMember.reports.map((pub: string) => (
-                      <li>{pub}</li>
-                    ))}
-                  </ul>
-                </div>
-              )
-            }
-
-            {
-              currentMember.specializations && (
-                <div class="mb-8">
-                  <h3 class="text-2xl font-bold text-navy mb-4">{t.team.memberDetail.specializations}</h3>
-                  <ul class="list-disc pl-6 space-y-2 text-gray-700">
-                    {currentMember.specializations.map((special: string) => (
-                      <li>{special}</li>
-                    ))}
-                  </ul>
-                </div>
-              )
-            }
-
-            <!-- Contact CTA -->
-            <div class="bg-gray-50 rounded-xl p-8 border border-navy/10">
-              <h3 class="text-xl font-bold text-navy mb-4">
-                {t.team.memberDetail.getInTouch}
-              </h3>
-              <p class="text-gray-600 mb-6">
-                {t.team.memberDetail.scheduleConsultation.replace('{name}', currentMember.name)}
-              </p>
-              <a
-                href=`mailto:${currentMember.email}?subject=Richiesta%20consulenza`
-                class="inline-flex items-center justify-center bg-navy text-white px-6 py-3 rounded-lg font-semibold hover:bg-navy-light transition-colors duration-200 focus:outline-none focus:ring-4 focus:ring-navy focus:ring-opacity-50"
-                title={t.common.bookConsultation}
-              >
-                <Icon name="Mail" class="w-4 h-4 mr-2" size={16} />
-                {t.common.bookConsultation}
+            <div class="mt-6 max-w-md border-t border-line pt-6">
+              <h2 class="font-sans text-sm font-semibold text-muted">{t.team.memberDetail.contactInformation}</h2>
+              <a href={contactHref} class="link mt-2 inline-flex items-center gap-2 break-all">
+                <Icon name="Mail" size={16} class="shrink-0 text-gold-deep" />
+                {person.email}
               </a>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </aside>
 
-    <!-- Back to Team -->
-    <section class="py-12 bg-gray-50">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <a
-          href={`${baseUrl}${lang}/team`}
-          class="inline-flex items-center text-navy hover:text-gold transition-colors duration-200 font-semibold"
-          title={t.team.memberDetail.backToTeam}
-        >
-          <Icon name="ArrowLeft" class="w-4 h-4 mr-2" size={16} />
-          {t.team.memberDetail.backToTeam}
-        </a>
+        <article class="lg:col-span-8">
+          <header class="reveal">
+            <h1 class="text-5xl text-navy md:text-6xl">{person.name}</h1>
+            <p class="mt-3 text-xl font-semibold text-gold-deep">{person.title}</p>
+          </header>
+
+          <div class="prose-bio mt-10 max-w-[68ch] text-lg text-ink" set:html={person.fullBio} />
+
+          {
+            sections.map(section => (
+              <section class="mt-14 max-w-[68ch]">
+                <h2 class="text-2xl text-navy md:text-3xl">{section.title}</h2>
+                <ul class="mt-6 divide-y divide-line border-y border-line" role="list">
+                  {section.items?.map(item => (
+                    <li class="py-4 text-muted">{item}</li>
+                  ))}
+                </ul>
+              </section>
+            ))
+          }
+
+          <section class="mt-16 max-w-[68ch] rounded-lg bg-paper p-8 md:p-10">
+            <h2 class="text-2xl text-navy">{t.team.memberDetail.getInTouch} {person.name}</h2>
+            <p class="mt-3 text-muted">{t.team.memberDetail.scheduleConsultation.replace('{name}', person.name)}</p>
+            <a href={contactHref} class="btn btn-navy mt-6">
+              <Icon name="Mail" size={18} />
+              {t.common.bookConsultation}
+            </a>
+          </section>
+
+          <a href={`${baseUrl}${lang}/team`} class="link-arrow link-arrow-back mt-12">
+            <Icon name="ArrowLeft" size={18} />
+            {t.team.memberDetail.backToTeam}
+          </a>
+        </article>
       </div>
-    </section>
+    </div>
   </main>
 
   <Footer lang={lang} />

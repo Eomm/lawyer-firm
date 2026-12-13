@@ -1,82 +1,39 @@
 ---
-import {
-  Scale,
-  Briefcase,
-  Heart,
-  Building2,
-  Users,
-  Shield,
-  FileText,
-  Gavel,
-  Home,
-  Handshake,
-  HeartHandshake,
-  CarTaxiFront,
-  CircleCheckBig,
-  MapPin,
-  Phone,
-  Mail,
-  Car,
-  Bus,
-  Train,
-  Clock,
-  ArrowLeft,
-  ArrowRight,
-} from 'lucide-astro';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Clock, Mail, MapPin, Phone, Plus } from 'lucide-astro';
 import WhatsAppSvg from '@/assets/wapp.svg?raw';
 
+const iconMap = { ArrowLeft, ArrowRight, ArrowUpRight, Clock, Mail, MapPin, Phone, Plus };
+
+export type IconName = keyof typeof iconMap | 'WhatsApp';
+
 export interface Props {
-  name: string;
+  name: IconName;
   class?: string;
   size?: number;
 }
 
 const { name, class: className = '', size = 24 } = Astro.props;
 
-// Icon mapping
-const iconMap: Record<string, typeof Scale> = {
-  Scale,
-  Briefcase,
-  Heart,
-  Building2,
-  Users,
-  Shield,
-  FileText,
-  Gavel,
-  Home,
-  Handshake,
-  HeartHandshake,
-  CarTaxiFront,
-  CircleCheckBig,
-  MapPin,
-  Phone,
-  Mail,
-  Car,
-  Bus,
-  Train,
-  Clock,
-  ArrowLeft,
-  ArrowRight,
-};
+// One stroke weight across the whole icon set
+const strokeWidth = 1.75;
 
-const IconComponent = iconMap[name];
-const isWhatsApp = typeof name === 'string' && name.toLowerCase() === 'whatsapp';
+// The WhatsApp glyph is inlined: let it fill the box it is given and share the stroke weight
+const whatsapp = WhatsAppSvg.replace(/width="24"/, 'width="100%"')
+  .replace(/height="24"/, 'height="100%"')
+  .replace(/stroke-width="2"/, `stroke-width="${strokeWidth}"`);
 
-if (!IconComponent && !isWhatsApp) {
-  console.warn(`Icon "${name}" not found. Available icons:`, Object.keys(iconMap));
-}
+const IconComponent = name === 'WhatsApp' ? undefined : iconMap[name];
 ---
 
 {
-  isWhatsApp ? (
-    <span
-      class={className}
-      style={`display:inline-block;width:${size}px;height:${size}px;line-height:0;`}
-      set:html={WhatsAppSvg}
-    />
-  ) : IconComponent ? (
-    <IconComponent size={size} class={className} />
+  IconComponent ? (
+    <IconComponent size={size} class={className} stroke-width={strokeWidth} aria-hidden="true" />
   ) : (
-    <Scale size={size} class={className} />
+    <span
+      class:list={['inline-block shrink-0 leading-none', className]}
+      style={`width:${size}px;height:${size}px`}
+      aria-hidden="true"
+      set:html={whatsapp}
+    />
   )
 }

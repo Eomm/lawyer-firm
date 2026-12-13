@@ -1,10 +1,10 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { type Language } from '../i18n';
+import Layout from '@/layouts/Layout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { type Language } from '@/i18n';
 
-// Default language for 404 is Italian; users can switch or use EN button below
+// Default language for 404 is Italian; the header offers the switch to English
 const lang: Language = 'it';
 const baseUrl = import.meta.env.BASE_URL || '';
 const currentPath = `${baseUrl}404`;
@@ -15,35 +15,20 @@ const description = 'La pagina richiesta non è stata trovata.';
 <Layout title={title} description={description} lang={lang} currentPath={currentPath} robots="noindex, nofollow">
   <Header lang={lang} currentPath={currentPath} />
 
-  <main>
-    <!-- Hero Section -->
-    <section class="py-10 bg-gradient-to-br from-navy to-navy-light text-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 class="text-5xl md:text-6xl font-extrabold mb-4">404</h1>
-        <p class="text-xl text-gray-200 max-w-3xl mx-auto">
-          <span class="block font-semibold">Pagina non trovata</span>
-          <span class="opacity-80"
-            >Recentemente abbiamo aggiornato il sito e la pagina richiesta potrebbe essere stata rimossa.</span
-          >
-        </p>
-        <p class="mt-4 text-gray-300 text-sm">URL: <code id="missing-path">/404</code></p>
+  <main id="main" class="flex flex-1 items-center">
+    <div class="container-page reveal py-24">
+      <p class="font-serif text-7xl text-gold-deep tabular-nums md:text-8xl">404</p>
+      <h1 class="mt-6 text-4xl text-navy md:text-5xl">Pagina non trovata</h1>
+      <p class="mt-5 max-w-xl text-lg text-muted">
+        Recentemente abbiamo aggiornato il sito e la pagina richiesta potrebbe essere stata rimossa.
+      </p>
+      <p class="mt-3 text-sm text-muted">URL: <code id="missing-path" class="break-all text-ink">/404</code></p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href={`${baseUrl}it`} class="btn btn-navy">Vai alla home</a>
+        <a href={`${baseUrl}it/contact`} class="btn btn-outline">Contatti</a>
+        <a href={`${baseUrl}en`} class="btn btn-outline" lang="en" hreflang="en">English site</a>
       </div>
-    </section>
-
-    <!-- Actions -->
-    <section class="py-10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a
-            href={`${baseUrl}it`}
-            class="inline-block bg-gold text-navy px-8 py-4 rounded-lg text-lg font-semibold hover:bg-opacity-90 transition-colors duration-200 focus:outline-none focus:ring-4 focus:ring-gold focus:ring-opacity-50"
-            title="Visita il nostro nuovo sito!"
-          >
-            Visita il nostro nuovo sito!
-          </a>
-        </div>
-      </div>
-    </section>
+    </div>
   </main>
 
   <Footer lang={lang} />
@@ -51,10 +36,8 @@ const description = 'La pagina richiesta non è stata trovata.';
 
 <script>
   // Show the missing path to help users and debugging
-  document.addEventListener('DOMContentLoaded', function () {
-    const el = document.getElementById('missing-path');
-    if (el) {
-      el.textContent = window.location.pathname + window.location.search;
-    }
-  });
+  const el = document.getElementById('missing-path');
+  if (el) {
+    el.textContent = window.location.pathname + window.location.search;
+  }
 </script>

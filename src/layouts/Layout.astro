@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
 import { getTranslations, type Language } from '@/i18n';
+import justiceImage from '@/assets/images/gustice.avif';
 
 export interface Props {
   title: string;
@@ -8,32 +10,47 @@ export interface Props {
   lang: Language;
   currentPath?: string;
   robots?: string;
+  /** Extra JSON-LD objects for this page (FAQPage, Person, BreadcrumbList…). */
+  jsonLd?: Record<string, unknown>[];
 }
 
-const { title, description, lang, currentPath = '', robots = 'index, follow' } = Astro.props;
+const { title, description, lang, currentPath = '', robots = 'index, follow', jsonLd = [] } = Astro.props;
 
 const GA_MEASUREMENT_ID = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? false;
 
-const siteUrl = Astro.site?.toString().replace(/\/$/, '');
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const fullUrl = `${siteUrl}${currentPath}`;
 const t = getTranslations(lang);
+
+// Path without the language prefix, used to build hreflang alternates
+const pathWithoutLang = currentPath.replace(/^\/(en|it)(?=\/|$)/, '').replace(/^\/$/, '');
+const alternate = (l: Language) => `${siteUrl}/${l}${pathWithoutLang}`;
+
+// Social scrapers (WhatsApp, Facebook, LinkedIn) don't read AVIF: ship a JPEG at the size we declare.
+const ogImage = await getImage({ src: justiceImage, format: 'jpeg', width: 1200, height: 630, fit: 'cover' });
+const ogImageUrl = new URL(ogImage.src, `${siteUrl}/`).toString();
+
+const speculationRules = {
+  prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*.*' } }] }, eagerness: 'moderate' }],
+};
 
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'LegalService',
   name: 'Studio Legale Ferrini',
-  description: 'Rappresentanza legale esperta a Cesena e Rimini. Specializzati in diritto penale da oltre 25 anni.',
+  description: t.home.description,
   url: siteUrl,
+  image: ogImageUrl,
   telephone: t.home.cta.phone,
   email: t.footer.email,
-  address: {
+  address: t.whereWeAre.locations.map(location => ({
     '@type': 'PostalAddress',
-    streetAddress: t.whereWeAre.locations[0].address,
-    addressLocality: 'Cesena',
-    postalCode: '47522',
+    streetAddress: location.address.split(',')[0],
+    addressLocality: location.address.includes('Forlì') ? 'Forlì' : 'Cesena',
+    postalCode: location.address.match(/\b\d{5}\b/)?.[0],
     addressRegion: 'FC',
     addressCountry: 'IT',
-  },
+  })),
   areaServed: 'Emilia-Romagna, Italy',
   founder: {
     '@type': 'Person',
@@ -43,17 +60,48 @@ const structuredData = {
 ---
 
 <!doctype html>
-<html lang={lang} class="scroll-smooth">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='48' font-family='monospace' fill='%23FFD700'%3E%CE%A6%3C/text%3E%3C/svg%3E"
-    />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#001f3f" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
+
+    <link rel="canonical" href={fullUrl} />
+    <link rel="alternate" hreflang="it" href={alternate('it')} />
+    <link rel="alternate" hreflang="en" href={alternate('en')} />
+    <link rel="alternate" hreflang="x-default" href={alternate('it')} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Studio Legale Ferrini" />
+    <meta property="og:url" content={fullUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'it_IT'} />
+    <meta property="og:locale:alternate" content={lang === 'en' ? 'it_IT' : 'en_US'} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Prefetch same-site pages on hover/focus for near-instant navigation (no JS needed). -->
+    <script type="speculationrules" is:inline set:html={JSON.stringify(speculationRules)} />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+    {jsonLd.map(data => <script type="application/ld+json" is:inline set:html={JSON.stringify(data)} />)}
 
     {
       GA_MEASUREMENT_ID && (
@@ -71,60 +119,14 @@ const structuredData = {
         </>
       )
     }
-
-    <!-- SEO Meta Tags -->
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="robots" content={robots} />
-    <link rel="canonical" href={fullUrl} />
-
-    <!-- Hreflang Tags -->
-    <link rel="alternate" hreflang="en" href={`${siteUrl}/en${currentPath.replace('/en', '').replace('/it', '')}`} />
-    <link rel="alternate" hreflang="it" href={`${siteUrl}/it${currentPath.replace('/en', '').replace('/it', '')}`} />
-    <link
-      rel="alternate"
-      hreflang="x-default"
-      href={`${siteUrl}/it${currentPath.replace('/en', '').replace('/it', '')}`}
-    />
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={fullUrl} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={`${siteUrl}/images/gustice.avif`} />
-    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'it_IT'} />
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={fullUrl} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={`${siteUrl}/images/gustice.avif`} />
-
-    <!-- Telegram -->
-    <meta property="telegram:image" content={`${siteUrl}/images/gustice.avif`} />
-    <meta property="telegram:title" content={title} />
-    <meta property="telegram:description" content={description} />
-
-    <!-- WhatsApp (uses Open Graph but these help with better previews) -->
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={title} />
-    <meta property="og:site_name" content="Studio Legale Ferrini" />
-
-    <!-- Structured Data -->
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
   </head>
-  <body class="font-sans antialiased">
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#main"
+      class="sr-only z-[60] rounded-md bg-navy px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      {t.common.skipToContent}
+    </a>
     <slot />
   </body>
 </html>

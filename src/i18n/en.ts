@@ -16,6 +16,13 @@ export const en = {
     chat: 'Chat',
     email: 'Email',
     officeHours: 'Office Hours',
+    emailSubject: 'Consultation request',
+    or: 'or',
+    skipToContent: 'Skip to content',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    otherLanguageName: 'Italiano',
+    mainNavigation: 'Main navigation',
   },
 
   // Homepage
@@ -28,6 +35,7 @@ export const en = {
       subtitle:
         'We offer tailored legal assistance in every field of criminal law, both as defense for suspects/defendants and as representation for victims/civil parties',
       cta: 'Book a Consultation Now',
+      callPrefix: 'or call',
     },
     services: {
       title: 'Areas of Practice',
@@ -36,29 +44,24 @@ export const en = {
           title: 'Family Criminal Law',
           description:
             'Careful protection in disputes involving sensitive family dynamics (stalking, abuse, etc.), ensuring legal support with sensitivity and legal rigor.',
-          icon: 'HeartHandshake',
         },
         {
           title: 'Traffic Offenses',
           description: `Qualified assistance for defense in proceedings related to traffic code violations (drunk driving or driving under the influence of drugs, traffic injuries or homicides, etc.), with particular attention to protecting personal rights.`,
-          icon: 'CarTaxiFront',
         },
         {
           title: 'Criminal Law',
           description:
             'Solid and strategic defense in proceedings for crimes against persons and property, always oriented to ensure due process.',
-          icon: 'Shield',
         },
         {
           title: 'Tax Criminal Law',
           description: 'We offer precise advice to handle complex tax matters with transparency and competence.',
-          // icon: 'FileText',
         },
         {
           title: 'Bankruptcy Criminal Law',
           description:
             'Advice and defense in cases of crimes related to insolvency procedures, safeguarding the interests of entrepreneurs and professionals involved.',
-          // icon: 'Building2',
         },
         {
           title: 'Corporate Criminal Law',
@@ -86,6 +89,10 @@ export const en = {
       personalized: 'Personalized approach for every case',
       results: 'Consolidated reputation thanks to concrete results',
     },
+    team: {
+      title: 'The people of the firm',
+      cta: 'Meet the team',
+    },
     cta: {
       title: 'Do you need legal assistance?',
       description: 'Contact us today for a consultation with our expert legal team.',
@@ -105,7 +112,7 @@ export const en = {
       publications: 'Main Publications',
       reports: 'Main Interventions and Reports',
       specializations: 'Specializations',
-      getInTouch: 'Get in Touch',
+      getInTouch: 'Contact',
       scheduleConsultation: 'Schedule a consultation with {name} to discuss your legal needs.',
       backToTeam: 'Back to Team',
       needLegalAssistance: 'Need Legal Assistance?',
@@ -260,6 +267,7 @@ export const en = {
       notes: 'You will be contacted as soon as possible by our team. Note that our team will speak Italian.',
       submit: 'Send Message',
       submitWA: 'Contact via WhatsApp',
+      detailsTitle: 'Contact Information',
     },
   },
 

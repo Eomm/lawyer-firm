@@ -1,6 +1,6 @@
 ---
 import { getTranslations, type Language } from '@/i18n';
-import './Header.css';
+import BrandMark from '@/components/BrandMark.astro';
 
 export interface Props {
   lang: Language;
@@ -19,153 +19,148 @@ const navItems = [
   { href: `${baseUrl}${lang}/where-we-are`, label: t.nav.whereWeAre },
 ];
 
-const otherLang = lang === 'en' ? 'it' : 'en';
-const langSwitchPath =
-  (currentPath === '/'
-    ? `${baseUrl}${otherLang}`
-    : currentPath.replace(`${baseUrl}${lang}`, `${baseUrl}${otherLang}`)) || //
-  `${baseUrl}${otherLang}`;
+// A section stays highlighted on its sub-pages too (e.g. /it/team/luca-ferrini → Team)
+const isCurrent = (href: string) =>
+  href === `${baseUrl}${lang}` ? currentPath === href || currentPath === baseUrl : currentPath.startsWith(href);
+
+const otherLang: Language = lang === 'en' ? 'it' : 'en';
+const langSwitchPath = currentPath.match(/^\/(en|it)(\/|$)/)
+  ? currentPath.replace(/^\/(en|it)/, `${baseUrl}${otherLang}`)
+  : `${baseUrl}${otherLang}`;
 ---
 
-<header class="bg-white shadow-lg sticky top-0 z-50">
-  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
-    <div class="flex justify-between items-center h-16">
-      <!-- Logo -->
-      <div class="flex-shrink-0">
-        <a href={`${baseUrl}${lang}`} class="flex items-center space-x-3" title={t.nav.home}>
-          <span class="text-6xl text-gold font-mono" aria-label="Studio Legale Ferrini Logo">Φ</span>
-          <span class="text-xl font-bold text-navy">Studio Legale Ferrini</span>
-        </a>
-      </div>
+<header
+  class="sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur-md supports-[not(backdrop-filter:blur(1px))]:bg-white"
+>
+  <nav
+    class="container-page flex h-16 items-center justify-between gap-6 nav:h-20"
+    aria-label={t.common.mainNavigation}
+  >
+    <a href={`${baseUrl}${lang}`} class="flex items-center gap-3 text-navy">
+      <BrandMark class="size-8 text-gold-deep nav:size-9" />
+      <span class="font-serif text-lg leading-tight font-semibold tracking-tight nav:text-xl"
+        >Studio Legale Ferrini</span
+      >
+    </a>
 
-      <!-- Desktop Navigation -->
-      <div class="desktop-nav">
-        <div class="ml-10 flex items-baseline space-x-4">
-          {
-            navItems.map(item => (
-              <a
-                href={item.href}
-                title={item.label}
-                class={`px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 ${
-                  currentPath === item.href ? 'bg-navy text-white' : 'text-navy hover:bg-navy hover:text-white'
-                }`}
-                aria-current={currentPath === item.href ? 'page' : undefined}
-              >
-                {item.label}
-              </a>
-            ))
-          }
-        </div>
-      </div>
-
-      <!-- Language Switcher & CTA -->
-      <div class="desktop-nav-actions flex items-center space-x-4">
-        <a
-          href={langSwitchPath}
-          class="text-sm text-navy hover:text-gold transition-colors duration-200"
-          title={`Switch to ${otherLang.toUpperCase()}`}
-          aria-label={`Switch to ${otherLang.toUpperCase()}`}
-        >
-          {otherLang.toUpperCase()}
-        </a>
-        <a
-          href={`${baseUrl}${lang}/contact`}
-          class="bg-gold text-navy px-4 py-2 rounded-md text-sm font-medium hover:bg-opacity-90 transition-colors duration-200"
-          title={t.common.bookConsultation}
-        >
-          {t.common.bookConsultation}
-        </a>
-      </div>
-
-      <!-- Mobile menu button -->
-      <div class="mobile-menu-toggle">
-        <button
-          type="button"
-          class="mobile-menu-button inline-flex items-center justify-center p-2 rounded-md text-navy hover:text-white hover:bg-navy focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
-          aria-controls="mobile-menu"
-          aria-expanded="false"
-        >
-          <span class="sr-only">Open main menu</span>
-          <!-- Menu icon -->
-          <svg
-            class="block h-6 w-6"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            aria-hidden="true"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-          <!-- Close icon (hidden by default) -->
-          <svg
-            class="hidden h-6 w-6"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            aria-hidden="true"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile menu -->
-    <div class="mobile-menu hidden" id="mobile-menu">
-      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t">
-        {
-          navItems.map(item => (
+    <ul class="hidden items-center gap-1 nav:flex" role="list">
+      {
+        navItems.map(item => (
+          <li>
             <a
               href={item.href}
-              title={item.label}
-              class={`block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200 ${
-                currentPath === item.href ? 'bg-navy text-white' : 'text-navy hover:bg-navy hover:text-white'
-              }`}
-              aria-current={currentPath === item.href ? 'page' : undefined}
+              class:list={[
+                'relative block px-3 py-2 text-[0.9375rem] font-medium transition-colors duration-150',
+                'after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:origin-left after:bg-gold after:transition-transform after:duration-300 after:ease-out-expo',
+                isCurrent(item.href)
+                  ? 'text-navy after:scale-x-100'
+                  : 'text-muted after:scale-x-0 hover:text-navy hover:after:scale-x-100',
+              ]}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
             >
               {item.label}
             </a>
-          ))
-        }
-        <div class="border-t pt-3 mt-3 flex justify-between items-center">
-          <a
-            href={langSwitchPath}
-            class="text-sm text-navy hover:text-gold transition-colors duration-200"
-            title={`Switch to ${otherLang.toUpperCase()}`}
-            aria-label={`Switch to ${otherLang.toUpperCase()}`}
-          >
-            {otherLang.toUpperCase()}
-          </a>
-          <a
-            href={`${baseUrl}${lang}/contact`}
-            class="bg-gold text-navy px-4 py-2 rounded-md text-sm font-medium hover:bg-opacity-90 transition-colors duration-200"
-            title={t.common.bookConsultation}
-          >
-            {t.common.bookConsultation}
-          </a>
-        </div>
-      </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="hidden items-center gap-5 nav:flex">
+      <a
+        href={langSwitchPath}
+        hreflang={otherLang}
+        lang={otherLang}
+        class="text-sm font-semibold tracking-wide text-muted hover:text-navy"
+        aria-label={t.common.otherLanguageName}
+      >
+        {otherLang.toUpperCase()}
+      </a>
+      <a href={`${baseUrl}${lang}/contact`} class="btn btn-navy min-h-10 px-4 py-2 text-[0.9375rem]">
+        {t.common.bookConsultation}
+      </a>
     </div>
+
+    <button
+      type="button"
+      class="menu-toggle -mr-2 inline-flex size-11 items-center justify-center rounded-md text-navy nav:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      data-label-open={t.common.openMenu}
+      data-label-close={t.common.closeMenu}
+      aria-label={t.common.openMenu}
+    >
+      <svg
+        class="size-6"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path class="menu-icon-open" d="M4 7h16M4 12h16M4 17h16"></path>
+        <path class="menu-icon-close hidden" d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
   </nav>
+
+  <div id="mobile-menu" class="border-t border-line bg-white nav:hidden" hidden>
+    <ul class="container-page divide-y divide-line py-2" role="list">
+      {
+        navItems.map(item => (
+          <li>
+            <a
+              href={item.href}
+              class:list={[
+                'flex items-center justify-between py-3.5 text-lg',
+                isCurrent(item.href) ? 'font-semibold text-navy' : 'text-ink',
+              ]}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+              {isCurrent(item.href) && <span class="size-1.5 rounded-full bg-gold" aria-hidden="true" />}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="container-page flex items-center justify-between gap-4 border-t border-line py-4">
+      <a href={langSwitchPath} hreflang={otherLang} lang={otherLang} class="link py-2 text-base">
+        {t.common.otherLanguageName}
+      </a>
+      <a href={`${baseUrl}${lang}/contact`} class="btn btn-navy">
+        {t.common.bookConsultation}
+      </a>
+    </div>
+  </div>
 </header>
 
 <script>
-  // Mobile menu toggle
-  document.addEventListener('DOMContentLoaded', function () {
-    const mobileMenuButton = document.querySelector('.mobile-menu-button');
-    const mobileMenu = document.querySelector('.mobile-menu');
-    const menuIcon = mobileMenuButton?.querySelector('svg:first-child');
-    const closeIcon = mobileMenuButton?.querySelector('svg:last-child');
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menu = document.getElementById('mobile-menu');
 
-    mobileMenuButton?.addEventListener('click', function () {
-      const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
+  function setOpen(open: boolean) {
+    if (!toggle || !menu) {
+      return;
+    }
+    menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '');
+    toggle.querySelector('.menu-icon-open')?.classList.toggle('hidden', open);
+    toggle.querySelector('.menu-icon-close')?.classList.toggle('hidden', !open);
+  }
 
-      mobileMenuButton.setAttribute('aria-expanded', (!isExpanded).toString());
-      mobileMenu?.classList.toggle('hidden');
-      menuIcon?.classList.toggle('hidden');
-      closeIcon?.classList.toggle('hidden');
-    });
+  toggle?.addEventListener('click', () => setOpen(menu?.hidden ?? false));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu && !menu.hidden) {
+      setOpen(false);
+      toggle?.focus();
+    }
+  });
+  // Close the menu when the viewport grows past the mobile breakpoint
+  window.matchMedia('(min-width: 56rem)').addEventListener('change', event => {
+    if (event.matches) {
+      setOpen(false);
+    }
   });
 </script>
